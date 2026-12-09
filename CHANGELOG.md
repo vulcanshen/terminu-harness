@@ -2,6 +2,13 @@
 
 Each release names the version of terminu design (tdp) it follows.
 
+## v1.3.10 — tdp v1.3.9
+
+Follows terminu-go v1.3.12, and fixes a template a member found too tight.
+
+- Templates: both test runs in `release.yml` take `-timeout 30m`. Go stops a package after 10 minutes by default, and gittu's `internal/ui`, about 150 tdptest flows, takes 6 or 7 on a macOS or Windows runner; on a slow one it went over 10, the test job failed and the release was skipped. 30 minutes still ends a test that hangs. Every app copies the new `release.yml` again at its next release (`check` says so); the `windows-latest` in the matrix stays the app's.
+- Checked against terminu-go v1.3.12, which needs no other change: closing the console on Windows is the lib's, and nothing in harness says what an app does after `Run`.
+
 ## v1.3.9 — tdp v1.3.9
 
 Follows tdp v1.3.9 and terminu-go v1.3.11, where a README's first section shows the app's icon.

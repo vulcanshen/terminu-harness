@@ -255,7 +255,7 @@ func TestRepoTemplatesNameHarness(t *testing.T) {
 // file; a missing one says what to copy (project-1 to project-7).
 func TestRepoChangedTemplates(t *testing.T) {
 	for _, c := range []struct{ file, old, new string }{
-		{".github/workflows/release.yml", "      - run: go test -race ./...\n", "      - run: go test ./...\n"},
+		{".github/workflows/release.yml", "      - run: go test -race -timeout 30m ./...\n", "      - run: go test -race ./...\n"},
 		{".goreleaser.yaml", "      - -trimpath\n", ""},
 		{".goreleaser.yaml", "project_name: hostu", "project_name: hosts"},
 		{"install.sh", `REPO="vulcanshen/$APP"`, `REPO="me/$APP"`},
