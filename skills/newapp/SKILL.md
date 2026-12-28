@@ -170,7 +170,8 @@ spec 的重點，使用者看了成品再提要改的。
      跟著換的字（分支的 tip commit、pod 的 resourceVersion）；一列一個值的 panel 用 `Field.Rev`。重新讀進來後 cursor 還在那一列、
      那一筆卻變了，明細與 label 要換成它現在的樣子（tdp panel.13、panel-201）：lib 看到 `Rev` 不一樣就再跑一次 `OnMove`，focus 不動。
      不填 `Rev` 照樣編得過、測試也過，但明細會停在舊的樣子；也不要在每次重讀後自己叫 `OnMove` 或換明細的內容，`Rev` 沒變時 lib
-     不會白白重讀。
+     不會白白重讀。明細這樣跟著換時，明細裡的篩選留著（tdp panel.13、panel-202）：`OnMove` 在 cursor 換到別列時會清明細的篩選
+     的話，先比那一列的 `ID` 跟上次的一不一樣，`Rev` 換了跑進來的是同一列。
    - 畫面不只一個 panel 時，使用者從有 focus 的 panel 移動 panel 之間的線（tdp screen.9）：`>` `<` `+` `-` `=`、menu 的那幾列、動不
      了時的 toast、從 `Layout` 找線都是 lib 的，`Layout` 照舊只寫預設；panel、畫面、global 的熱鍵不用這五個鍵（`Run` 會回錯誤；模式
      與 app 自己的 popup 可以用）。線停在哪裡由 app 記在自己的 state（tdp E3）：`Run` 之前把 state 裡的 `terminu.Lines` 讀進
@@ -202,7 +203,10 @@ spec 的重點，使用者看了成品再提要改的。
      進到一項裡面），先叫 `List.ClearFilter()`，不管篩選有沒有藏住那一項（tdp panel-180）。Diffing 模式與 `App.OpenDiff` 進去前 lib
      自己清；只是 focus 離開，篩選留著。使用者對篩選後的一項做的動作讓它移走或消失時（例：stage 讓它移到另一組、刪掉）不一樣：
      不清篩選，用 `SetRows` 換上新的列，cursor 用 `List.Select` 放到篩選看得到的一項（回傳 `false` 就是被藏住了；放哪一項由 app
-     挑，例：同一組的下一項）（tdp panel-198）。
+     挑，例：同一組的下一項）（tdp panel-198）。背景發生的事（載入完成、工作結束、遠端送來的變化、清單重新讀取）也不清篩選，
+     它們不算 app 自己的動作：重新讀進來的列照樣用 `SetRows` 換，不叫 `ClearFilter`，篩選、打字列、打在裡面的字、focus 都留著，
+     篩選套到新的列上（篩不到就是空的）；因為這些事要移 cursor 時（例：在背景跑的 merge 停在衝突，cursor 放到第一個衝突的檔），
+     直接叫 `List.Select`，回傳 `false` 就是被藏住了，cursor 留在原處（tdp panel.14、panel-202）。
    - 有 Dragging mode 的清單（tdp panel.8，例：手動排順序）用 `Panel.EnterMode` 做，`Mode.Name` 寫 `Dragging`：拿起叫 `List.Hold`，
      `j|k` 叫 `List.MoveHeld`，`Enter` 放下叫 `List.Drop`，`Esc` 放回時在 `OnExit` 先 `Drop`、再用 `SetRows` 換回原本的列。不自己用
      `SetRows` 搬，拿起前也不叫 `ClearFilter`（上一條的「先叫 `List.ClearFilter()`」不算 Dragging）：篩選後的清單拿著時篩選先收起
