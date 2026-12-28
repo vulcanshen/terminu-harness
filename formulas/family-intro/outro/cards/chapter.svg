@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>
+  <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="capglow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feFlood flood-color="rgba(122,168,255,0.7)"/><feComposite in2="b" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="grid" width="84" height="84" patternUnits="userSpaceOnUse">
+    <path d="M84 0H0V84" fill="none" stroke="rgba(150,180,255,0.08)" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="bluelight" cx="0.3" cy="-0.18" r="0.62" gradientTransform="scale(1 1.9)">
+    <stop offset="0" stop-color="rgba(60,110,255,0.45)"/><stop offset="1" stop-color="rgba(60,110,255,0)"/>
+  </radialGradient>
+  <pattern id="scanlines" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="rgba(0,0,0,0.25)"/></pattern>
+</defs><rect width="1920" height="1080" fill="#05060a"/><text x="105" y="435" font-family="JetBrainsMono Nerd Font" font-size="33" fill="#7aa8ff" letter-spacing="9">THE FAMILY</text><text xml:space="preserve" x="105" y="560" font-family="JetBrainsMono Nerd Font" font-weight="bold" font-size="81" fill="#eceef2">About <tspan fill="#f2b753">terminu</tspan></text><text x="105" y="629" font-family="JetBrainsMono Nerd Font" font-size="39" fill="#9aa1ad">The keys every app in the family shares</text></svg>

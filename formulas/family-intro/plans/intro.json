@@ -1,0 +1,61 @@
+{
+ "name": "terminu-family-intro",
+ "for": "terminu 家族一個成員的介紹片：片名卡、預告這支片要做的幾件事、一件事一章實際操作、回顧、安裝卡，最後接家族共用的片尾 About terminu",
+ "theme": "theme.json",
+ "frame": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "timing": "narration-first-picture-waits",
+ "sound": {
+  "narration": "stock-synth-voice-audition",
+  "music": "computed-score-under-narration",
+  "loudness": {
+   "lufs": -16,
+   "true_peak": -1
+  }
+ },
+ "subtitles": "separate-subtitle-file-word-timed",
+ "transitions": {
+  "default": "hard-cut-on-the-beat"
+ },
+ "beats": [
+  {
+   "beat": "title",
+   "combination": "title-card-open"
+  },
+  {
+   "beat": "preview",
+   "combination": "corner-circles-with-preview-and-recap",
+   "each": "sections"
+  },
+  {
+   "each": "sections",
+   "beats": [
+    {
+     "beat": "chapter-card",
+     "combination": "full-page-chapter-card"
+    },
+    {
+     "beat": "show",
+     "combination": "terminal-footage-with-keycaps-and-corner-items",
+     "each": "shots"
+    }
+   ]
+  },
+  {
+   "beat": "recap",
+   "combination": "corner-circles-with-preview-and-recap",
+   "each": "sections"
+  },
+  {
+   "beat": "install",
+   "combination": "install-card-solid-behind-commands"
+  },
+  {
+   "beat": "outro",
+   "combination": "shared-series-outro"
+  }
+ ]
+}

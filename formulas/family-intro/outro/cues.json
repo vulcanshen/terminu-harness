@@ -1,0 +1,371 @@
+{
+ "about": "The shared layer of the terminu family's ending (About terminu), its one source: what is read, the subtitle cards (en and zh), which keys each line presses and on which word, the cards, the frame and the timing rules. Every member's ending uses all of it unchanged; a member only records its own screen, a still after each key (members/<app>/). The member shown is the film's own (user 2026-12-10, through terminu and vorge): no other members, no practice app. Nothing names a member or dates. The movement keys first, then Space, Esc, ?, then Esc and q (the app quits into the family card; user 2026-12-10 through vorge, K1): Space and ? are the answer to forgetting the others (vorge 2026-12-10). ? with the Space menu open lists the menu's own keys, so Esc comes before ? (tried in gittu and hostu). Only keys the family's spec gives every app (terminu through vorge, 2026-12-10: j|k, u|d, gg|G, h|l are kept for movement, K12; 1–9 to the panel [N] and < > only where a screen has more than one panel, K1, screen.9), in the spec's own words. The family's fixed phrases are terminu's README's, in both languages.",
+ "month": "2026-12",
+ "lines": [
+  {
+   "id": "1",
+   "say": "This app is part of the terminu family: terminal UIs you can use without reading the docs.",
+   "sub": [
+    "This app is part of the terminu family:",
+    "terminal UIs you can use without reading the docs."
+   ],
+   "sub_zh": [
+    "這個 app 是 terminu 家族的一員：",
+    "不看文件就能用的 terminal UI。"
+   ]
+  },
+  {
+   "id": "2",
+   "say": "A handful of keys mean the same thing on every screen of every app.",
+   "sub": [
+    "A handful of keys mean the same thing",
+    "on every screen of every app."
+   ],
+   "sub_zh": [
+    "有一小組按鍵，",
+    "在每個 app 的每個畫面都是同一個意思。"
+   ]
+  },
+  {
+   "id": "3",
+   "press": [
+    {
+     "key": "j",
+     "on": "down",
+     "times": 3
+    },
+    {
+     "key": "k",
+     "on": "up"
+    }
+   ],
+   "say": "j and k move down and up.",
+   "sub": [
+    "j and k move down and up."
+   ],
+   "sub_zh": [
+    "j 和 k 往下、往上移。"
+   ]
+  },
+  {
+   "id": "4",
+   "press": [
+    {
+     "key": "u",
+     "on": "up"
+    },
+    {
+     "key": "d",
+     "on": "down"
+    }
+   ],
+   "say": "u and d move half a page up and down.",
+   "sub": [
+    "u and d move half a page up and down."
+   ],
+   "sub_zh": [
+    "u 和 d 往上、往下移半頁。"
+   ]
+  },
+  {
+   "id": "5",
+   "press": [
+    {
+     "key": "g",
+     "on": "top",
+     "times": 2
+    },
+    {
+     "key": "G",
+     "on": "bottom"
+    }
+   ],
+   "say": "g g goes to the top, and capital G to the bottom.",
+   "sub": [
+    "gg goes to the top,",
+    "and capital G to the bottom."
+   ],
+   "sub_zh": [
+    "gg 跳到最上面，",
+    "大寫 G 跳到最下面。"
+   ]
+  },
+  {
+   "id": "6",
+   "press": [
+    {
+     "key": "l",
+     "on": "right"
+    },
+    {
+     "key": "h",
+     "on": "screen"
+    }
+   ],
+   "say": "h, j, k and l are the arrow keys. What left and right do depends on the screen.",
+   "sub": [
+    "h, j, k and l are the arrow keys.",
+    "What left and right do depends on the screen."
+   ],
+   "sub_zh": [
+    "h、j、k、l 就是方向鍵。",
+    "左、右會做什麼，要看在哪個畫面。"
+   ]
+  },
+  {
+   "id": "7",
+   "press": [
+    {
+     "key": "#1",
+     "on": "jumps"
+    },
+    {
+     "key": "#2",
+     "on": "that"
+    },
+    {
+     "key": "#3",
+     "on": "frame"
+    }
+   ],
+   "say": "Where there's more than one panel, a number key jumps to the panel with that number on its frame.",
+   "sub": [
+    "Where there's more than one panel,",
+    "a number key jumps to the panel",
+    "with that number on its frame."
+   ],
+   "sub_zh": [
+    "畫面上有不只一個面板時，",
+    "按數字鍵，",
+    "就跳到框上標著那個數字的面板。"
+   ]
+  },
+  {
+   "id": "8",
+   "press": [
+    {
+     "key": ">",
+     "on": "wider",
+     "times": 2
+    },
+    {
+     "key": "<",
+     "on": "narrower",
+     "times": 2
+    }
+   ],
+   "say": "The angle brackets make that panel wider or narrower.",
+   "sub": [
+    "The angle brackets make that panel",
+    "wider or narrower."
+   ],
+   "sub_zh": [
+    "角括號可以把那個面板",
+    "調寬或調窄。"
+   ]
+  },
+  {
+   "id": "9",
+   "press": [
+    {
+     "key": "Space",
+     "on": "Space"
+    }
+   ],
+   "say": "Wherever you are, press Space to see what you can do right there.",
+   "sub": [
+    "Wherever you are, press Space",
+    "to see what you can do right there."
+   ],
+   "sub_zh": [
+    "不管在哪個畫面，按 Space",
+    "就會列出你在這裡能做什麼。"
+   ]
+  },
+  {
+   "id": "10",
+   "press": [
+    {
+     "key": "Escape",
+     "on": "Escape",
+     "hold_after_prev": 3.5
+    }
+   ],
+   "say": "Escape takes you back, one layer at a time. It never quits the app.",
+   "sub": [
+    "Escape takes you back, one layer at a time.",
+    "It never quits the app."
+   ],
+   "sub_zh": [
+    "Esc 一次退回一層，",
+    "不會讓你直接離開 app。"
+   ]
+  },
+  {
+   "id": "11",
+   "press": [
+    {
+     "key": "?",
+     "on": "question"
+    }
+   ],
+   "say": "And question mark lists the keys that work here.",
+   "sub": [
+    "And question mark lists the keys that work here."
+   ],
+   "sub_zh": [
+    "再按問號，就會列出這裡能按的鍵。"
+   ]
+  },
+  {
+   "id": "12",
+   "press": [
+    {
+     "key": "Escape",
+     "on": "Escape",
+     "hold_after_prev": 4.5
+    },
+    {
+     "key": "q",
+     "on": "quits"
+    }
+   ],
+   "say": "Escape closes the list. And q quits the app.",
+   "sub": [
+    "Escape closes the list.",
+    "And q quits the app."
+   ],
+   "sub_zh": [
+    "Esc 關掉列表。",
+    "再按 q 就離開 app。"
+   ]
+  },
+  {
+   "id": "13",
+   "card": "family",
+   "say": "Every app in the family works like this. They all follow one public design spec and are built on the same library. So once you know these keys, you can find your way around any of them.",
+   "sub": [
+    "Every app in the family works like this.",
+    "They all follow one public design spec",
+    "and are built on the same library.",
+    "So once you know these keys,",
+    "you can find your way around any of them."
+   ],
+   "sub_zh": [
+    "家族裡每個 app 都是這樣。",
+    "它們照的是同一份公開的設計規格，",
+    "用的是同一套程式庫，",
+    "所以只要會這幾個鍵，",
+    "家族裡每個 app 你都不會迷路。"
+   ],
+   "card_after_key": 0.4
+  },
+  {
+   "id": "14",
+   "card": "playlist",
+   "say": "You'll find the rest of the family in the playlist.",
+   "sub": [
+    "You'll find the rest of the family in the playlist."
+   ],
+   "sub_zh": [
+    "家族的其他成員都在播放清單裡。"
+   ]
+  },
+  {
+   "id": "15",
+   "card": "playlist-last",
+   "say": "When in doubt, press Space.",
+   "sub": [
+    "When in doubt, press Space."
+   ],
+   "sub_zh": [
+    "迷路了就按 Space。"
+   ]
+  }
+ ],
+ "cards": {
+  "chapter": {
+   "label": "THE FAMILY",
+   "title": "About terminu",
+   "gold": "terminu",
+   "sub": "The keys every app in the family shares"
+  },
+  "family": {
+   "head": "EVERY APP WORKS LIKE THIS",
+   "rows": [
+    [
+     "THE DESIGN SPEC",
+     "terminu design",
+     "github.com/vulcanshen/terminu"
+    ],
+    [
+     "THE LIBRARY",
+     "terminu-go",
+     "github.com/vulcanshen/terminu-go"
+    ]
+   ],
+   "keys": [
+    [
+     "h j k l",
+     "move around"
+    ],
+    [
+     "1–9",
+     "jump to a panel"
+    ],
+    [
+     "Space",
+     "what can I do here?"
+    ],
+    [
+     "Esc",
+     "back one layer"
+    ],
+    [
+     "?",
+     "which keys work here?"
+    ],
+    [
+     "q",
+     "quit"
+    ]
+   ]
+  },
+  "playlist": {
+   "label": "THE REST OF THE FAMILY",
+   "name": "the terminu playlist",
+   "last": "When in doubt, press Space."
+  }
+ },
+ "frame": {
+  "note": "the gittu film's frame for its takes (its post.py): a bar across the top, the take 1920 wide under it, the keycap strip at the bottom; no camera moves (user 2026-12-10, through vorge: the push-in looked askew)",
+  "top": 44,
+  "take_y": 22,
+  "strip": 1000,
+  "corner": "Real recording · demo data"
+ },
+ "caps": {
+  "note": "the gittu film's keycaps: the newest on the right, lit for a moment; older ones fade after a few seconds",
+  "lit": 0.9,
+  "fade": 6,
+  "gone": 7,
+  "most": 7
+ },
+ "timing": {
+  "chapter": 2.5,
+  "first_line": 0.6,
+  "gap": 0.7,
+  "lead": 0.35,
+  "key_before_word": 0.05,
+  "repeat_gap": 0.3,
+  "key_gap": 0.6,
+  "hold": 3.5,
+  "end_screen_max": 20,
+  "end_screen_min": 5,
+  "quiet_max": 4
+ },
+ "member_rules": [
+  "#1, #2, #3: number keys each member picks (members/<app>/member.json numbers), because members have different panels and a panel's number can change the screen (gittu: 1 brings a screen without [5]). The focus must move every time and end where the movement keys were.",
+  "< >: show them on a screen with panels side by side. On a panel that is already the full width, > only says so in a hint, and the narration would not match what is seen (terminu through vorge, 2026-12-10)."
+ ]
+}

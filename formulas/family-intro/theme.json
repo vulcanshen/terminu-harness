@@ -1,0 +1,86 @@
+{
+ "name": "terminu-family",
+ "note": "terminu 家族的用料。鍵照 Vorge 0.9.1 的 themes/neutral.json，一個都沒少。做終端機片的程式（tools/tui-film）不讀這個檔，讀 family/look.json：那一份是正本，這裡的顏色是從它對應過來給 Vorge 其他工具（粗略預覽、畫出來的部分）用的。兩份對不上時照 look.json，並改這一份。",
+ "colors": {
+  "bg": "#05060a",
+  "ink": "#eceef2",
+  "title": "#eceef2",
+  "dim": "#9aa1ad",
+  "accent": "#7aa8ff",
+  "accent_on_dark": "#7aa8ff",
+  "warn": "#f38ba8",
+  "bar": "#080a10",
+  "bar_dots": "#3a6fd8",
+  "card": "#0b0e16",
+  "border": "#5f6672",
+  "before_bg": "#5f6672",
+  "before_text": "#eceef2",
+  "now_bg": "#7aa8ff",
+  "now_text": "#05060a",
+  "idle_bg": "#080a10",
+  "idle_border": "#c4ccdc",
+  "active_bg": "#0f1d3d",
+  "active_border": "#7aa8ff",
+  "done_bg": "#0c2a1b",
+  "done_border": "#3fbf7f"
+ },
+ "fonts": [
+  "JetBrainsMono Nerd Font",
+  "monospace"
+ ],
+ "mono": [
+  "JetBrainsMono Nerd Font",
+  "monospace"
+ ],
+ "sizes": {
+  "subtitle": 40,
+  "title": 96,
+  "section_name": 80,
+  "item": 36,
+  "capsule": 26,
+  "small": 24
+ },
+ "layout": {
+  "window_bar_height": 44,
+  "subtitle_area_height": 80,
+  "edge": 48
+ },
+ "line": {
+  "box_width": 5,
+  "box_radius": 10
+ },
+ "audio": {
+  "narration": {
+   "line_mean_db": -21,
+   "line_gain_limit_db": 8
+  },
+  "cues": {
+   "below_narration_db": 11.4
+  },
+  "music": {
+   "recording": null,
+   "bpm": null,
+   "below_narration_db": 15,
+   "duck": {
+    "threshold": 0.03,
+    "ratio": 5,
+    "attack_ms": 40,
+    "release_ms": 700
+   },
+   "intro_only_seconds": 0,
+   "fade_in_seconds": 0.6,
+   "fade_out_frames": 45
+  },
+  "for_people": {
+   "voice": "Kokoro-82M 的 af_heart，語速 1.0，英文；每支片與片尾同一個聲音，不用任何人的聲音（使用者 2026-12-01，PLAN Q4、Q5）",
+   "music": "family/score.py 算出來的合成器配樂：旁白底下一層低的長音，句子之間與章節卡上放短的重音；全家族一個聲音（使用者 2026-12-01，PLAN Q9、Q10）",
+   "loudness": "整支 −16 LUFS、true peak 不超過 −1 dBTP，量交出去的 mp4；每句旁白 −17 LUFS（family/look.json 的 mix）。做終端機片的程式讀 look.json 的 mix，不讀上面 narration、music 的數字"
+  }
+ },
+ "where_from": {
+  "colors": "family/look.json：bg、ink、dim、accent 是 page.colors；bar、idle_*、active_*、done_*、bar_dots 是 page.step_colors（角落與預告的膠囊：沒講到、正在講、做完了；圓圈的藍）；card 是安裝卡指令底下那塊板子（family/cards/cards.py 的 #0b0e16）；border 是卡片上最淡的字（#5f6672）；warn 是錄影配色的紅（家族只拿紅色表示警告）。before_*、now_* 這種片用不到，填家族的顏色免得預覽跑出別的顏色",
+  "sizes": "item 36 是預告頁膠囊裡的字（gittu 片）；subtitle、title、section_name、capsule、small 沒有量過，照 Vorge 預設",
+  "layout": "window_bar_height 44 是錄影上方讓出來的窄條；subtitle_area_height 80 是最下面的鍵帽條（y 1000 到 1080）；字幕不燒進畫面",
+  "line": "沒有量過，照 Vorge 預設"
+ }
+}

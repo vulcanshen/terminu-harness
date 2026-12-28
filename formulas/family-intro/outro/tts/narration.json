@@ -1,0 +1,79 @@
+{
+ "scenes": [
+  {
+   "id": "1",
+   "text": "This app is part of the terminu family: terminal UIs you can use without reading the docs.",
+   "display": "This app is part of the terminu family: terminal UIs you can use without reading the docs."
+  },
+  {
+   "id": "2",
+   "text": "A handful of keys mean the same thing on every screen of every app.",
+   "display": "A handful of keys mean the same thing on every screen of every app."
+  },
+  {
+   "id": "3",
+   "text": "j and k move down and up.",
+   "display": "j and k move down and up."
+  },
+  {
+   "id": "4",
+   "text": "u and d move half a page up and down.",
+   "display": "u and d move half a page up and down."
+  },
+  {
+   "id": "5",
+   "text": "g g goes to the top, and capital G to the bottom.",
+   "display": "gg goes to the top, and capital G to the bottom."
+  },
+  {
+   "id": "6",
+   "text": "h, j, k and l are the arrow keys. What left and right do depends on the screen.",
+   "display": "h, j, k and l are the arrow keys. What left and right do depends on the screen."
+  },
+  {
+   "id": "7",
+   "text": "Where there's more than one panel, a number key jumps to the panel with that number on its frame.",
+   "display": "Where there's more than one panel, a number key jumps to the panel with that number on its frame."
+  },
+  {
+   "id": "8",
+   "text": "The angle brackets make that panel wider or narrower.",
+   "display": "The angle brackets make that panel wider or narrower."
+  },
+  {
+   "id": "9",
+   "text": "Wherever you are, press Space to see what you can do right there.",
+   "display": "Wherever you are, press Space to see what you can do right there."
+  },
+  {
+   "id": "10",
+   "text": "Escape takes you back, one layer at a time. It never quits the app.",
+   "display": "Escape takes you back, one layer at a time. It never quits the app."
+  },
+  {
+   "id": "11",
+   "text": "And question mark lists the keys that work here.",
+   "display": "And question mark lists the keys that work here."
+  },
+  {
+   "id": "12",
+   "text": "Escape closes the list. And q quits the app.",
+   "display": "Escape closes the list. And q quits the app."
+  },
+  {
+   "id": "13",
+   "text": "Every app in the family works like this. They all follow one public design spec and are built on the same library. So once you know these keys, you can find your way around any of them.",
+   "display": "Every app in the family works like this. They all follow one public design spec and are built on the same library. So once you know these keys, you can find your way around any of them."
+  },
+  {
+   "id": "14",
+   "text": "You'll find the rest of the family in the playlist.",
+   "display": "You'll find the rest of the family in the playlist."
+  },
+  {
+   "id": "15",
+   "text": "When in doubt, press Space.",
+   "display": "When in doubt, press Space."
+  }
+ ]
+}

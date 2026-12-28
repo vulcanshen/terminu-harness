@@ -1,0 +1,140 @@
+{
+ "about": "The terminu family's look for its films, as Vorge's tui-film reads it (handoff.json spec.look; keys from its look_default.json). Values: the ones the gittu film (2026-12-11) was made with. cards.install is read when the handoff is written (rules.md). The formula's theme.json carries the same colours for Vorge's other tools; this file is the original.",
+ "terminal": {
+  "theme": "{ \"name\": \"Catppuccin Mocha on crust\", \"black\": \"#45475a\", \"red\": \"#f38ba8\", \"green\": \"#a6e3a1\", \"yellow\": \"#f9e2af\", \"blue\": \"#89b4fa\", \"magenta\": \"#f5c2e7\", \"cyan\": \"#94e2d5\", \"white\": \"#bac2de\", \"brightBlack\": \"#585b70\", \"brightRed\": \"#f38ba8\", \"brightGreen\": \"#a6e3a1\", \"brightYellow\": \"#f9e2af\", \"brightBlue\": \"#89b4fa\", \"brightMagenta\": \"#f5c2e7\", \"brightCyan\": \"#94e2d5\", \"brightWhite\": \"#a6adc8\", \"background\": \"#11111b\", \"foreground\": \"#cdd6f4\", \"selection\": \"#585b70\", \"cursor\": \"#f5e0dc\" }",
+  "font": "JetBrainsMono Nerd Font",
+  "font_size": 22,
+  "padding": 24,
+  "min_rows": 32,
+  "take_h": 1000,
+  "bg": "#11111b"
+ },
+ "page": {
+  "font": "JetBrainsMono Nerd Font",
+  "corner": "Real recording · demo data",
+  "colors": {
+   "bg": "#05060a",
+   "gold": "#f2b753",
+   "accent": "#7aa8ff",
+   "fg": "#eceef2",
+   "muted": "#9aa1ad"
+  },
+  "step_colors": {
+   "page": [
+    8,
+    10,
+    16
+   ],
+   "pageLine": [
+    196,
+    204,
+    220
+   ],
+   "blueD": [
+    15,
+    29,
+    61
+   ],
+   "blue": [
+    58,
+    111,
+    216
+   ],
+   "accent": [
+    122,
+    168,
+    255
+   ],
+   "greenD": [
+    12,
+    42,
+    27
+   ],
+   "green": [
+    63,
+    191,
+    127
+   ],
+   "fg": [
+    236,
+    238,
+    242
+   ],
+   "greenDim": [
+    13,
+    33,
+    25
+   ],
+   "greenLit": [
+    22,
+    96,
+    58
+   ],
+   "greenLine": [
+    150,
+    228,
+    186
+   ],
+   "muted": [
+    154,
+    161,
+    173
+   ]
+  }
+ },
+ "fonts": {
+  "mono": "JetBrainsMonoNerdFont-Regular.ttf",
+  "mono_bold": "JetBrainsMonoNerdFont-Bold.ttf",
+  "pixel": "Tiny5-Regular.ttf"
+ },
+ "cards": {
+  "pixel_font": "Tiny5",
+  "install": {
+   "on_card": 3,
+   "requirements": "Needs a Nerd Font and a truecolor terminal; more in the README.",
+   "_note": "read by /terminu:video, not by Vorge: the first on_card install groups in README order get card: true; requirements goes to product.requirements"
+  }
+ },
+ "narration": {
+  "markup": "\\[([^\\]]+)\\]\\(/([^)]*)/\\)"
+ },
+ "mix": {
+  "voice_lufs": -17,
+  "master_lufs": -16,
+  "limit": 0.89
+ },
+ "upload": {
+  "family_line": {
+   "en": "{name} is part of the terminu family: terminal UIs you can use without reading the docs. https://github.com/vulcanshen/terminu",
+   "zh": "{name} 是 terminu 家族的一員：不看文件就能用的 terminal UI。https://github.com/vulcanshen/terminu"
+  },
+  "outro_chapter": {
+   "en": "About terminu",
+   "zh": "關於 terminu"
+  },
+  "honest": {
+   "en": [
+    "All footage of {name} was screen-recorded from the real app, running live.",
+    "The data shown is made up for this demo.",
+    "The narration uses an AI-generated voice."
+   ],
+   "zh": [
+    "{name} 的畫面都是實際執行時錄下來的。",
+    "畫面上的資料都是示範用的虛構內容。",
+    "旁白使用 AI 合成語音。"
+   ]
+  }
+ },
+ "realdata": {
+  "allowed": [
+   "github\\.com/vulcanshen",
+   "githubusercontent\\.com/vulcanshen",
+   "vulcanshen/tap",
+   "bucket add vulcanshen",
+   "vulcanshen/scoop-bucket",
+   "vulcanshen/[a-z0-9-]+",
+   "\\\"vulcanshen\\\""
+  ],
+  "_note": "vulcanshen/gittu and vulcanshen/terminu of the gittu film became one pattern, so every member's repo is allowed"
+ }
+}
