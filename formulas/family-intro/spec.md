@@ -51,8 +51,15 @@ Vorge 照它的 guard.md：這一頁規定了的照做、不再問使用者；�
   PLAN Q4、Q5〕
 - **發音**：terminu 念 TER-mi-noo（Kokoro 自己就念對）。成員的名字怎麼念每支片試、跟使用者定，寫進那個成員的備忘（例：gittu 念
   GIT-too，要蓋掉 Kokoro 的念法）。〔使用者 2026-12-01，PLAN Q6、Q14〕
-- **配樂**：家族的配樂（`family/score.py` 算出來的），全家族一個聲音；片尾的配樂同一套、比本片安靜。〔使用者 2026-12-01，PLAN
-  Q9、Q10〕
+- **配樂**：家族的配樂（`family/score.py` 寫好音符、在 GarageBand 裡匯出），全家族一個聲音；片尾的配樂同一套、比本片安靜。
+  〔使用者 2026-12-01，PLAN Q9、Q10〕
+  - 2026-12-28 換成顫音琴與低音提琴的那一套（G 大調，帶一點爵士和聲；三個試聽裡的 C），換掉原本的合成器配樂：使用者說原本的
+    「結尾音樂很怪，很像廣播結束」，也想要「不只有機器音」。〔使用者 2026-12-28：「我選 C」（terminu 轉）〕
+  - 聲音只在 GarageBand 裡做出來，不在 GarageBand 外面讀它的取樣；做出來的聲音檔（匯出檔、片尾的整段聲音、只有配樂的檔）不進
+    git，只放在 harness clone 的 `.local/family-intro-sound/`。做法與理由在 rules.md 第 4 節「配樂怎麼做出來」。〔使用者
+    2026-12-28 選的（terminu 轉）：匯出選 A、聲音檔只放本機選 A；位置：「放在 harness .local 裡面」〕
+  - GarageBand 的畫面由 session 操作，只有匯出（Share → Export Song to Disk）由人按：Claude 操作畫面的工具不准按 Share 選單。
+    〔使用者 2026-12-28：「讓 session 操作畫面」；匯出要人按是 harness 照做時碰到的〕
 - **英文**用英式拼法（colour、practise），跟家族的 README 一樣；每一版新寫的句子給獨立代理盲審。〔Vorge 歸納〕
 
 ## 4. 字幕

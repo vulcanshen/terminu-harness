@@ -42,14 +42,18 @@ Vorge 0.9.1 做終端機片的程式還讀舊的交接檔，不讀 plan（Vorge 
 | `spec.look` | `family/look.json` |
 | `spec.fonts` | `family/fonts/` |
 | `spec.cards` | `family/cards/` |
-| `spec.music` | `family/score.py` |
+| `spec.music` | harness clone 裡的 `formulas/family-intro/family/score.py`（不是裝好的 plugin，見表下） |
 | `spec.reader` | `family/reader.py` |
 | `spec.narrate` | `family/narrate.sh` |
 | `spec.segments.outro` | 這個成員的片尾草稿所在的資料夾（第 5 節做出來的） |
-| `spec.segments.outro_sound` | 片尾的聲音（第 5 節） |
+| `spec.segments.outro_sound` | harness clone 裡的 `.local/family-intro-sound/terminu-outro-sound-2026-12-28.wav`（第 5 節） |
 | `local.private_words` | 本機私人字清單的路徑；不進 git、不寫進配方 |
 
-路徑一律是絕對路徑（指到裝好的 plugin 裡這份配方的資料夾）。`product` 從成員的 repo 讀，成員不用填、也不在別處另寫一份：
+路徑一律是絕對路徑，指到裝好的 plugin 裡這份配方的資料夾；只有 `spec.music` 與 `spec.segments.outro_sound` 指到 harness 的
+clone（`git clone` 下來的 terminu-harness）。GarageBand 的匯出檔與片尾的聲音只放在 clone 的 `.local/`（第 4 節「配樂怎麼做出來」），
+裝好的 plugin 是 repo 的複本、每一版重新複製，放進去的東西會不見；`score.py` 不在 clone 裡就停下來。
+
+`product` 從成員的 repo 讀，成員不用填、也不在別處另寫一份：
 
 | 值 | 從哪裡讀 |
 |---|---|
@@ -83,6 +87,38 @@ Vorge 0.9.1 做終端機片的程式還讀舊的交接檔，不讀 plan（Vorge 
 | R4.13 | 配樂 | 旁白底下一層低的長音（避開 1–4 kHz、比旁白低 15–20 dB、講話時壓下來），句子之間與章節卡上放短的重音；重音的主體（峰值以下 12 dB）不能碰到旁白 | `family/score.py` |
 | R4.14 | 字幕 | 英文、繁中各一個字幕檔，不燒進畫面；英文跟旁白稿逐字一樣；兩種語言段數一樣；相鄰兩條不重疊 | plan `subtitles` |
 
+**配樂怎麼做出來**（R4.13 的 `family/score.py`；為什麼這樣做在 spec 3）：
+
+- **聲音只在 GarageBand 裡做**：`score.py` 寫音符（`score.mid`），人在 GarageBand 裡把它匯出成聲音，`score.py` 再從匯出檔剪出
+  Vorge 要的兩軌（`bed.wav`、`accents.wav`）。不在 GarageBand 外面讀它的取樣（例：用 AVFoundation 載入它的音色檔）：片子公開放
+  在 YouTube，GarageBand 的授權不准在 Apple 軟體預定的用途以外使用它的聲音（原文 "outside the context of its intended use as part
+  of the Apple Software"）。
+- **聲音檔不進 git**：匯出檔、片尾的整段聲音、只有配樂的檔，都只放在 harness clone 的 `.local/family-intro-sound/`（git 不收）。
+  授權准許用它做自己片子的配樂、公開播放，但不准把聲音單獨散布，也不准重新包裝成音效或配樂素材；放在公開的 repo、誰都能拿去
+  接在自己影片後面的配樂檔，離這一條太近。repo 只放寫音符的程式與這一節的做法，要時重新做出來。授權也不准拿它的聲音訓練、
+  測試或評估機器學習或其他軟體；做片時量響度、對時間是在做這支片的配樂，不在此列（terminu 2026-12-28 跟使用者說明過）。
+- **匯出的步驟**（`score.py` 第一次跑會停下來，印出這些步驟與資料夾）：
+  1. 資料夾是 `.local/family-intro-sound/garageband/<key>/`，`key` 由片中重音的種類與時間算出來；裡面有 `score.mid` 與
+     `sheet.json`。重音改了就是另一個資料夾、要重新匯出；片長比寫音符時長 0～3 秒照樣用（join.py 會拿加長的片長再跑一次），
+     變短或長更多就刪掉資料夾、重新匯出。
+  2. 在 GarageBand 打開 `score.mid`：它開一個新專案，一個 MIDI 軌一軌，區段上寫著軌名（就是要換成的樂器名）。
+  3. 每一軌換成它名字的樂器：String Ensemble、French Horns、Vibraphone、Upright Studio Bass、Orchestral Kit。在左邊 Library 的
+     搜尋欄打名字、雙擊結果（Vibraphone 選第二個、Mallet 那一個，不是 Granular Vibraphone）。打完名字**不要按 Return**：Return
+     會刪掉選中的軌。音量、聲相、效果都不動（音量與聲相由 `score.py` 加）。
+  4. 關掉 Cycle 與節拍器（Metronome）：Cycle 開著只匯出循環的那一段；節拍器開著，它的聲音會一起錄進匯出檔（Count In 不會）。
+  5. Share → Export Song to Disk…：檔名 `score`、WAVE、Uncompressed 24-bit，存到第 1 步的資料夾，已經有就取代。匯出的是
+     44.1 kHz，`score.py` 讀的時候轉成 48 kHz。
+  6. 不存檔，關掉專案。
+  7. 再跑一次（本片是 Vorge 的 mix.py，片尾是 `outro/sound.py`）。`score.py` 會查：音符跟 `score.mid` 一樣、匯出檔比
+     `score.mid` 新、長到最後一段之後（Cycle 關了）、兩段之間是靜音（節拍器關了）；不對就停下來說要重做哪一步。
+- **誰按**：第 2～4、6 步由 session 操作 GarageBand 的畫面；第 5 步要人按，Claude 操作畫面的工具不准按 Share 選單的項目，也不准
+  用捷徑鍵或腳本繞過去。操作的視窗放在使用者不會誤觸的工作區（這台是 AeroSpace 的 Y）；關專案時 GarageBand 會在使用者正在用
+  的工作區跳出存檔的框與 Choose a Project 視窗，關完把視窗搬回去。
+- **音量**：每一種重音的音量（`score.py` 的 `GAIN`）照舊的合成器配樂同一種重音（從重音前 0.1 秒起 1.2 秒的 RMS）。`end` 拿
+  GarageBand 的匯出檔量過（2026-12-28，片尾）；其他種類還是照試聽時的取樣量的，gittu 重做第一次匯出後照同樣的量法校正。`GAIN`
+  在匯出之後才乘上去，改了不用重新匯出。
+- **跟試聽 C 不一樣的地方**：GarageBand 的 French Horns 是 French Horns+ 的音色，試聽 C 用的是 French Horns Legato。
+
 **呈現方式**（plan 的 beats 之外，每一章裡用的）：鍵帽條、推近並壓暗其他地方、框住講到的字、點一下的圓環、一章做完時角落那一顆
 飛到中間打勾再收回原位、回顧時角落那排飛出來展開成清單；畫面先出現、旁白念到關鍵字時才換（`narration-first-picture-waits`、
 `change-on-sentence-start-land-on-keyword`）。預告與角落用帶數字的圓圈，排在錄影上方的窄條裡（不是疊在角落的小圓點）。
@@ -111,12 +147,13 @@ Vorge 0.9.1 做終端機片的程式還讀舊的交接檔，不讀 plan（Vorge 
 | `outro/tts/narration.json` | 給念旁白的程式的輸入（由 cues.json 產生） |
 | `outro/tts/final/` | 念好的每一句（`takes/<句>-1.wav`，24 kHz 單聲道）與每個字的時間（`words.json`，字幕與按鍵的時間從這裡來） |
 | `outro/timeline.json` | 由 cues.json 與每句旁白的長度算出來的時間表（83.375 秒）；對照用，重新算出來要一樣 |
-| `outro/terminu-outro-sound-2026-12.flac` | 片尾的整段聲音（旁白加配樂，48 kHz 立體聲 16 位元，83.375 秒）：交接檔的 `spec.segments.outro_sound` 指它；每個成員同一個 |
+| `outro/sound.py` | 做片尾的整段聲音：照 `timeline.json` 放上每一句旁白，底下是家族的配樂（`family/score.py`，比本片低 4 dB），寫成 clone 的 `.local/family-intro-sound/terminu-outro-sound-2026-12-28.wav`（旁白加配樂，48 kHz 立體聲 16 位元，83.375 秒）；交接檔的 `spec.segments.outro_sound` 指這個檔；每個成員同一個 |
 | `outro/cards/*.svg` | 章節卡、家族卡、播放清單卡 |
 | `outro/voice-filter.txt` | 片尾旁白的濾波 |
 
-整段聲音是從 2026-12-10 做好的 wav 轉成 FLAC 的，解開後的取樣跟原檔逐一相同。不放的：分開的旁白檔與配樂檔、配樂的工作檔
-（84 MB）、卡片的 PNG，要時從上面的來源與 `family/score.py` 重新產生。
+整段聲音不進 git（第 4 節「配樂怎麼做出來」）。clone 裡沒有這個檔時跑 `outro/sound.py`：第一次會停下來，照第 4 節匯出片尾的
+配樂，再跑一次就做出來。不放的：分開的旁白檔與配樂檔（`sound.py` 的工作檔在 `.local/family-intro-sound/outro-work/`）、卡片的
+PNG，要時從上面的來源重新產生。
 
 **時間的規則**（`outro/cues.json` 的 `timing`）：
 
@@ -147,8 +184,9 @@ Vorge 0.9.1 做終端機片的程式還讀舊的交接檔，不讀 plan（Vorge 
 - 每個成員錄自己那一段的程式（照共用時間表按鍵錄成一段、一鍵一鍵對回時間表、配上共用的聲音）還在 gittu 的片子資料夾裡，綁著
   2026-12-11 以前的程式與那台機器的路徑，沒有收進配方。`family/outro.py`（片尾的畫面）也還不能單獨跑：它要借一個成員的片子
   資料夾。gittu 重做時把這幾支改成吃這份配方的版本，交回 harness 收進 `outro/`；其他成員等收進來再做片尾。
-- 共用的旁白、卡片、配樂這一輪不改稿，不重念：每個成員都用 `outro/` 裡的那一份。`outro/cues.json` 改了才重念、重算，換掉
-  整段聲音時檔名換成新的年月。tdp 改了片尾靠的那幾節（spec 6），共用層要重做。
+- 共用的旁白與卡片這一輪不改稿、不重念：每個成員都用 `outro/` 裡的那一份。配樂 2026-12-28 換成試聽 C（spec 3），整段聲音照
+  它重做成 `terminu-outro-sound-2026-12-28.wav`。`outro/cues.json` 改了才重念、重算；換掉整段聲音時，檔名換成新的日期
+  （`outro/sound.py` 的 `SOUND`），交接檔跟著改。tdp 改了片尾靠的那幾節（spec 6），共用層要重做。
 
 ## 6. 交片前的檢查
 
