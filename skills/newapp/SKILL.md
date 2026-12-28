@@ -96,7 +96,7 @@ spec 的重點，使用者看了成品再提要改的。
   app 會讀寫系統檔或家目錄以外的檔（例：hosts 檔）時，加 `Env: func(home string) map[string]string { … }` 把 app 自己的環境
   變數指到沙盒裡，`Seed` 放初始的檔；`Seed` 放的資料裡有 `tdptest.Tricky` 的值時設 `Tricky: true`（README「測試 app」）。
   `make check` 的 `go test` 就會跑它。
-- 跑 `check`，沒有問題再 `git init`、第一個 commit（不加 Claude 署名）。**建 GitHub repo、push 先問使用者。**
+- 跑 `check`，沒有問題再 `git init`、第一個 commit。**建 GitHub repo、push 先問使用者。**
 
 ## 4. 一個 task 一個 task 寫
 
@@ -229,7 +229,7 @@ spec 的重點，使用者看了成品再提要改的。
    `user: {date, how}`。過程中改了設計，同時改 spec.yaml 的 remark。
 5. 跑 `check`，有問題就改到沒有。
 6. 把畫面給使用者看，講做了什麼。
-7. commit（不加 Claude 署名），程式與 harness-assets 一起。
+7. commit，程式與 harness-assets 一起。
 
 ## 5. 卡住
 

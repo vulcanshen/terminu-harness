@@ -21,7 +21,7 @@ tdp（`check` 第一行）：還有 project/（v1.1.10 以前）就用 `tdp_sect
    不會在這裡被升到 beta。接著 `make check`；有 `release-check` target 就也跑（harness project.7 寫了哪一種警告不算失敗）。再跑
    MCP 工具 `check`，報的問題改到沒有：app 照的 tdp 沒有 project/ 時，家族成員的 repo（範本、目錄、Makefile、CHANGELOG）由它拿
    harness 的範本比；還有 project/ 時，由那一版 terminu-go 的 tdptest 在 `make check` 裡查。
-3. **review**：用 Skill 叫 `terminu:review`。它改了 harness-assets 或程式，就 commit（不加 Claude 署名），回到 2。
+3. **review**：用 Skill 叫 `terminu:review`。它改了 harness-assets 或程式，就 commit，回到 2。
 4. **還有不合的、還沒做的**：
    - review.yaml 還有 `accepted: false` 的：列出來（task、reason），問使用者（AskUserQuestion）：**照樣發版**，或**繼續打磨**
      （用 Skill 叫 `terminu:newapp`，從「6. 繼續」接著做；這次發版停在這裡）。不擋，但要使用者選。
@@ -37,7 +37,7 @@ tdp（`check` 第一行）：還有 project/（v1.1.10 以前）就用 `tdp_sect
    標題放同一個 commit 一起改兩樣：go.mod 的 module、所有 import。README 沒有 `go install`（家族不提供，harness project.7），
    沒有安裝路徑要改。`check` 拿 CHANGELOG 最新一版的大版號對 module，分開改中間的 `check` 不會過；已經發過
    v2 以上卻沒帶的，2. 的 `check` 就會指出來，也照這樣改。
-   `make check` 與 `check` 過了，commit（不加 Claude 署名）。
+   `make check` 與 `check` 過了，commit。
 7. **問使用者**：給使用者看版號、這一版的 CHANGELOG 段落、review 的結果（合的幾個、使用者選了照樣發的不合項），問要不要發
    （AskUserQuestion）：正式版是把這個分支用 merge commit 併進 main、在 merge commit 上打 tag、push main 與 tag；beta 是在分支上
    打 tag、push 分支與 tag，main 不動。push 之後 `release.yml` 收到 tag 會建置、發 GitHub release、推 Homebrew tap；beta 發成
