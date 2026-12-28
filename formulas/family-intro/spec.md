@@ -60,6 +60,8 @@ Vorge 照它的 guard.md：這一頁規定了的照做、不再問使用者；�
     2026-12-28 選的（terminu 轉）：匯出選 A、聲音檔只放本機選 A；位置：「放在 harness .local 裡面」〕
   - GarageBand 的畫面由 session 操作，只有匯出（Share → Export Song to Disk）由人按：Claude 操作畫面的工具不准按 Share 選單。
     〔使用者 2026-12-28：「讓 session 操作畫面」；匯出要人按是 harness 照做時碰到的〕
+  - 片尾的整段聲音定案：`terminu-outro-sound-2026-12-28.wav`，使用者看過配上片尾畫面的預覽後定的，照原樣用，不再改。
+    〔使用者 2026-12-28：「片尾配樂可以，就用這版」（terminu 轉）〕
 - **英文**用英式拼法（colour、practise），跟家族的 README 一樣；每一版新寫的句子給獨立代理盲審。〔Vorge 歸納〕
 
 ## 4. 字幕
