@@ -22,8 +22,8 @@ func TestHarnessIDs(t *testing.T) {
 			t.Errorf("%s in harness's project/", id)
 		}
 	}
-	if n := len(ids.Items); n != 38 {
-		t.Errorf("%d project- items, want 38", n)
+	if n := len(ids.Items); n != 39 {
+		t.Errorf("%d project- items, want 39", n)
 	}
 	if !ids.Project() {
 		t.Errorf("harness's IDs have no project")
@@ -70,7 +70,7 @@ func TestSectionsOfHarness(t *testing.T) {
 	if !strings.Contains(secs[1].Text, "terminu family template (harness project/install.sh)") {
 		t.Errorf("install.sh:\n%s", secs[1].Text)
 	}
-	if len(secs[2].Items) != 38 {
+	if len(secs[2].Items) != 39 {
 		t.Errorf("the page has %d items", len(secs[2].Items))
 	}
 	if !strings.HasPrefix(secs[3].Text, "## project.3 目錄") || len(secs[3].Items) == 0 {

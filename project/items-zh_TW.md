@@ -45,3 +45,4 @@
 | project-36 | project.7 | 出 Windows 版的發布時另推 scoop bucket | 出 Windows 版 | 看 scoop bucket 有這一版 |
 | project-38 | project.7 | 發過的 beta 在 GitHub 是 pre-release，Homebrew tap（與 scoop bucket）上還是最新的正式版 | 發過版 | `gh release view <beta 的 tag> --json isPrerelease`；看 tap 上 formula 的版本 |
 | project-39 | project.7 | 最新一版 release 的執行檔，build 資訊裡沒有 `+dirty` | 發過版 | 下載最新一版的執行檔跑 `go version -m`：main module 的版本就是 tag，`vcs.modified=false` |
+| project-40 | project.7 | 正式版的 tag 打在把分支併進 main 的 merge commit 上；beta 的 tag 打在分支上、main 不動；2026-12-28 以前打的 tag 照舊 | 發過版 | 正式版：tag 指的 commit 有兩個 parent（`git cat-file -p <tag>^{commit}`），而且在 `git rev-list --first-parent origin/main` 裡；beta：tag 指的 commit 不在 `git rev-list --first-parent origin/main` 裡 |
