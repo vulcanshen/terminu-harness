@@ -35,7 +35,8 @@ harness 的紀錄放在 app 的 `harness-assets/`：`idea.md`、`spec.yaml`、`w
   （`App.ReadAgain`，terminu-go v1.2.14 起）、「成功的報告」（`App.Report`，terminu-go v1.2.16 起）、「Diff」（`App.OpenDiff`，
   terminu-go v1.2.18 起；panel 裡的差異 `Pager.SetDiff`，v1.2.19 起；v1.2.19 以前這一節叫「比較」）、「占好幾列的項目」
   （`Row.Below`，v1.2.19 起）、「命令列」（v1.2.19 起；`<app> update` 的 `SelfUpdate`，v1.3.0 起）、「項目的附註」
-  （`Panel.Note`，v1.3.0 起）、「說明牌」（`Panel.Sign`，v1.3.0 起）、「移動 panel 之間的線」（`App.Lines`，v1.3.8 起）。
+  （`Panel.Note`，v1.3.0 起）、「說明牌」（`Panel.Sign`，v1.3.0 起）、「移動 panel 之間的線」（`App.Lines`，v1.3.8 起）、
+  「那一筆變了，明細也跟著換」（`Row.Rev`，v1.3.13 起）。
 - **使用者給的參考**（舊專案、文件）先讀完。
 - 確認有 `go`、`git`、`gh`（`gh auth status`）。沒有 `gh`，回報那一步改成把 issue 內容給使用者自己貼。
 
@@ -165,6 +166,11 @@ spec 的重點，使用者看了成品再提要改的。
      history；要不要這樣由 app 挑），寫在 `Screen.Following`（跟著換的位置）與 `Screen.Leads`（`terminu.Lead{Panel, Shows}`，
      `nil` 收起那個位置），不在 focus 換的時候自己換 panel 的 body：同一塊帶頭的每次都一樣、focus 移進跟著的那幾塊時不換、號碼照
      位置、收起的那塊數字鍵不作用，都是 lib 的（tdp L5、L5-4）。app 的 `Layout` 用 `Screen.Hidden(i)` 把收起那塊的空間給旁邊。
+   - 會重新讀進來的清單，旁邊有跟著 cursor 的明細，或有寫著 cursor 那一筆名字的 label 時：每一列填 `Row.Rev`，一個那一筆一變就
+     跟著換的字（分支的 tip commit、pod 的 resourceVersion）；一列一個值的 panel 用 `Field.Rev`。重新讀進來後 cursor 還在那一列、
+     那一筆卻變了，明細與 label 要換成它現在的樣子（tdp panel.13、panel-201）：lib 看到 `Rev` 不一樣就再跑一次 `OnMove`，focus 不動。
+     不填 `Rev` 照樣編得過、測試也過，但明細會停在舊的樣子；也不要在每次重讀後自己叫 `OnMove` 或換明細的內容，`Rev` 沒變時 lib
+     不會白白重讀。
    - 畫面不只一個 panel 時，使用者從有 focus 的 panel 移動 panel 之間的線（tdp screen.9）：`>` `<` `+` `-` `=`、menu 的那幾列、動不
      了時的 toast、從 `Layout` 找線都是 lib 的，`Layout` 照舊只寫預設；panel、畫面、global 的熱鍵不用這五個鍵（`Run` 會回錯誤；模式
      與 app 自己的 popup 可以用）。線停在哪裡由 app 記在自己的 state（tdp E3）：`Run` 之前把 state 裡的 `terminu.Lines` 讀進
