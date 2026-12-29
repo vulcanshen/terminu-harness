@@ -211,9 +211,11 @@ Each release names the version of terminu design (tdp) it follows.
   **為什麼**：家族原本沒定，ccdrawu v1.2.0 照字面打成 lightweight，跟 locku、terminu-go、harness 的不一樣（user 2026-11-19：
   家族沒定的就定下來）；git 的說明也寫 annotated 給發版用，lightweight 給私人或暫時的標記。
 - **macOS 不擋發版**：release 等 ubuntu（與 Windows）的測試，不等 macOS 的。macOS 的測試沒過、或一直等不到 runner，照樣看得到：
-  release 發出去之後，這次 run 會標成失敗，但 release 已經發了。**為什麼**：gittu v0.3.1 發版時，macOS 的測試四次都等了 15 分鐘
-  等不到 runner、被取消（GitHub 代管的 macOS arm64 runner 不夠用），release 因此被跳過。macOS 由 user 在自己的 Mac 上測（user
-  2026-12-29）。
+  release 發出去之後，這次 run 會標成失敗，但 release 已經發了。macOS 改在打 tag 之前、在 user 的 Mac 上測：`/terminu:release`
+  在那裡跑 test job 的 `go test -race -timeout 30m ./...`，用 CI 會用的那一版 Go（跟 setup-go 一樣讀 go.mod：有 `toolchain` 用它，
+  沒有用 `go`），沒過就停在打 tag 之前。**為什麼**：gittu v0.3.1 發版時，macOS 的測試四次都等了 15 分鐘等不到 runner、被取消
+  （GitHub 代管的 macOS arm64 runner 不夠用），release 因此被跳過。建置本來就不需要 macOS 的 runner（goreleaser 在 ubuntu 上
+  交叉編譯）。macOS 由 user 在自己的 Mac 上測（user 2026-12-29），發版的那一步確保每一版都測過（user 2026-12-29）。
 - **release notes 寫在 checkout 外面**（`$RUNNER_TEMP`）：寫在 checkout 裡會讓工作目錄變髒，Go 記進執行檔的 build 資訊
   就成了 `vX.Y.Z+dirty`（`go version -m` 看得到），家族 v1.0.0 那一輪的 release 都是這樣。
 - **token**：goreleaser 讀 `GITHUB_TOKEN`，發 release 與推 tap 都用它。workflow 在 repo 的 secret `ACTION_TOKEN`（PAT）有設時
