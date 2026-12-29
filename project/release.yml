@@ -3,7 +3,8 @@ name: Release
 # terminu family template (harness project/release.yml), copied to an app's
 # .github/workflows/release.yml. The same file in every app: an app with a
 # Windows build adds windows-latest to the test matrix, and nothing else
-# changes.
+# changes. The release waits for the tests in the matrix; macOS runs them in
+# test-macos, which the release does not wait for.
 
 on:
   push:
@@ -17,7 +18,7 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
@@ -33,6 +34,20 @@ jobs:
       # -race needs cgo, which a Windows runner has no compiler for
       - run: go test -timeout 30m ./...
         if: runner.os == 'Windows'
+
+  # The same tests on macOS. The release does not wait for them: a hosted
+  # macOS runner can stay out of reach for an hour (four 15-minute waits for
+  # one, each cancelled), and the release would be skipped. The result still
+  # shows in the run: a run marked failed after its release went out means
+  # this job failed or got no runner, not that the release did.
+  test-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go test -race -timeout 30m ./...
 
   release:
     needs: test

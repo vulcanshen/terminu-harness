@@ -2,6 +2,13 @@
 
 Each release names the version of terminu design (tdp) it follows.
 
+## v1.3.12 — tdp v1.3.11
+
+Fixes a template: a release no longer waits for the macOS tests.
+
+- Templates: the test matrix in `release.yml` is ubuntu alone (an app with a Windows build still adds `windows-latest` there), and the release waits for it. macOS runs the same tests in a job of its own, `test-macos`, which the release does not wait for. GitHub's hosted macOS runners can stay out of reach: in gittu v0.3.1's release run the macOS test waited 15 minutes for a runner four times, was cancelled each time, and the release was skipped. The user tests macOS on their own Mac. A `test-macos` that fails or gets no runner still shows, the run marked failed after the release went out: `harness project.7` says so, and `/terminu:release` counts such a release as done and tells the user which of the two it was. Every app copies the new `release.yml` again at its next release (`check` says so, and flags macOS put back in the matrix or a release that waits for it); the `windows-latest` in the matrix stays the app's.
+- Still follows tdp v1.3.11 and terminu-go v1.3.14.
+
 ## v1.3.11 — tdp v1.3.11
 
 Follows tdp v1.3.10 and v1.3.11 and terminu-go v1.3.13 and v1.3.14, where the details follow an item that changed and something happening in the background keeps a panel's filter. Releases now go through a merge commit, and the family's intro film has a formula.

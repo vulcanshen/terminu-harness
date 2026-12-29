@@ -289,8 +289,8 @@ func (r *repo) unname(s string) string {
 // The test matrix of release.yml, as the template has it and with
 // windows-latest added (project.2).
 const (
-	noWindows   = "os: [ubuntu-latest, macos-latest]"
-	withWindows = "os: [ubuntu-latest, macos-latest, windows-latest]"
+	noWindows   = "os: [ubuntu-latest]"
+	withWindows = "os: [ubuntu-latest, windows-latest]"
 )
 
 // matrix writes the test matrix from as to in a copy of ls.

@@ -187,7 +187,8 @@ Each release names the version of terminu design (tdp) it follows.
    `vX.Y.Z`，訊息是這一版的 CHANGELOG 標題去掉 `## `：`git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"`。beta：tag 打在分支上 3. 的
    那個 commit，訊息一樣，main 不動。
 5. push main（beta 是那個分支）與 tag。[`release.yml`](release.yml) 收到 tag 接著做：
-   - 測試：ubuntu 與 macOS 跑 `go test -race`（出 Windows 版的 app 加 Windows，不帶 `-race`）；
+   - 測試：ubuntu 跑 `go test -race`（出 Windows 版的 app 加 Windows，不帶 `-race`），goreleaser 等它們跑完才跑；macOS 在另一個
+     job 跑同樣的測試，goreleaser 不等它；
    - goreleaser：建置、發 GitHub release、推 Homebrew tap `vulcanshen/homebrew-tap`（照 tdp 做的 app 推自己的 tap；出 Windows 版的加
      scoop bucket）；
    - 用 CHANGELOG 那一段蓋過 release 的內文。goreleaser 推 tap 失敗時這一步照樣做；release 還沒建好就跳過。
@@ -209,6 +210,10 @@ Each release names the version of terminu design (tdp) it follows.
   `--tags` 也只認它。harness v1.2.10 以前打、已經 push 的 lightweight tag 照舊，不刪掉重打：已經抓過的人不會跟著換。
   **為什麼**：家族原本沒定，ccdrawu v1.2.0 照字面打成 lightweight，跟 locku、terminu-go、harness 的不一樣（user 2026-11-19：
   家族沒定的就定下來）；git 的說明也寫 annotated 給發版用，lightweight 給私人或暫時的標記。
+- **macOS 不擋發版**：release 等 ubuntu（與 Windows）的測試，不等 macOS 的。macOS 的測試沒過、或一直等不到 runner，照樣看得到：
+  release 發出去之後，這次 run 會標成失敗，但 release 已經發了。**為什麼**：gittu v0.3.1 發版時，macOS 的測試四次都等了 15 分鐘
+  等不到 runner、被取消（GitHub 代管的 macOS arm64 runner 不夠用），release 因此被跳過。macOS 由 user 在自己的 Mac 上測（user
+  2026-12-29）。
 - **release notes 寫在 checkout 外面**（`$RUNNER_TEMP`）：寫在 checkout 裡會讓工作目錄變髒，Go 記進執行檔的 build 資訊
   就成了 `vX.Y.Z+dirty`（`go version -m` 看得到），家族 v1.0.0 那一輪的 release 都是這樣。
 - **token**：goreleaser 讀 `GITHUB_TOKEN`，發 release 與推 tap 都用它。workflow 在 repo 的 secret `ACTION_TOKEN`（PAT）有設時

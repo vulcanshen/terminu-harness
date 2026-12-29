@@ -255,7 +255,11 @@ func TestRepoTemplatesNameHarness(t *testing.T) {
 // file; a missing one says what to copy (project-1 to project-7).
 func TestRepoChangedTemplates(t *testing.T) {
 	for _, c := range []struct{ file, old, new string }{
-		{".github/workflows/release.yml", "      - run: go test -race -timeout 30m ./...\n", "      - run: go test -race ./...\n"},
+		{".github/workflows/release.yml", "      - run: go test -race -timeout 30m ./...\n        if:", "      - run: go test -race ./...\n        if:"},
+		// macOS back in the matrix, or the release waiting for test-macos:
+		// the release would be skipped when no macOS runner comes
+		{".github/workflows/release.yml", "        os: [ubuntu-latest]\n", "        os: [ubuntu-latest, macos-latest]\n"},
+		{".github/workflows/release.yml", "    needs: test\n", "    needs: [test, test-macos]\n"},
 		{".goreleaser.yaml", "      - -trimpath\n", ""},
 		{".goreleaser.yaml", "project_name: hostu", "project_name: hosts"},
 		{"install.sh", `REPO="vulcanshen/$APP"`, `REPO="me/$APP"`},
@@ -312,7 +316,7 @@ func openWindowsIn(t *testing.T, dir string, which ...string) {
 		}
 	}
 	if does("matrix") {
-		edit(t, dir, ".github/workflows/release.yml", "os: [ubuntu-latest, macos-latest]", "os: [ubuntu-latest, macos-latest, windows-latest]")
+		edit(t, dir, ".github/workflows/release.yml", "os: [ubuntu-latest]", "os: [ubuntu-latest, windows-latest]")
 	}
 	if does("ps1") {
 		for _, f := range []string{"install.ps1", "uninstall.ps1"} {
