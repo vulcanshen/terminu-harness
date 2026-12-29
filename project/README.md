@@ -214,7 +214,8 @@ tdp an old release followed often cannot be found; filling it in would get it wr
    `git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"`. A beta: the tag, with the same kind of message, goes on step 3's commit on
    the branch, and main is left alone.
 5. main (for a beta, the branch) and the tag are pushed. On the tag, [`release.yml`](release.yml) then:
-   - tests: `go test -race` on ubuntu and macOS (an app with a Windows build adds Windows, without `-race`);
+   - tests: `go test -race` on ubuntu (an app with a Windows build adds Windows, without `-race`), and goreleaser waits
+     for them; macOS runs the same tests in a job of its own, which goreleaser does not wait for;
    - runs goreleaser: builds, makes the GitHub release, pushes to the Homebrew tap `vulcanshen/homebrew-tap` (an app
      made with tdp pushes to its own tap; and the scoop bucket, with a Windows build);
    - sets the release's body to that section of the CHANGELOG. This step runs even when goreleaser's tap push failed,
@@ -245,6 +246,11 @@ tdp an old release followed often cannot be found; filling it in would get it wr
   v1.2.0, following the steps as written, made a lightweight tag where locku, terminu-go and harness make annotated ones
   (the user, 2026-11-19: what the family has not defined, define); git's own documentation also has annotated tags for
   releases and lightweight ones for private or temporary labels.
+- **macOS does not hold up the release**: the release waits for the tests on ubuntu (and Windows), not for the ones on
+  macOS. A macOS test that fails, or a macOS runner that never comes, still shows: the run is marked failed after the
+  release has gone out, and the release itself is out. **Why**: in gittu v0.3.1's release run the macOS test waited 15
+  minutes for a runner four times, was cancelled each time (GitHub's hosted macOS arm64 runners were short), and the
+  release was skipped. The user tests macOS on their own Mac (the user, 2026-12-29).
 - **The release notes are written outside the checkout** (`$RUNNER_TEMP`): a file in the checkout leaves the tree
   dirty, and Go writes the binaries' build information as `vX.Y.Z+dirty` (`go version -m`), as the family's v1.0.0
   releases were.

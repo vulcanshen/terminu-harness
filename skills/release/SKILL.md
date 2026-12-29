@@ -52,4 +52,5 @@ tdp（`check` 第一行）：還有 project/（v1.1.10 以前）就用 `tdp_sect
 9. **發完**：`git ls-remote origin "refs/tags/<版號>^{}"` 要印出一行（只有 annotated tag 有）；正式版的 tag 指到 main 上的 merge
    commit（`git cat-file -p <版號>^{commit}` 有兩行 `parent`，harness project-40）；`gh run watch`（或給使用者 Actions 的網址）看
    `release.yml` 跑完；`gh release view <版號>` 對照內文是不是 CHANGELOG 那一段，beta 的 `--json isPrerelease` 要是 true。失敗就
-   把錯誤給使用者看，不自己刪 tag 或重發。
+   把錯誤給使用者看，不自己刪 tag 或重發。release 不等 macOS 的測試（`test-macos`，harness project.7）：release 發好了、run 卻因為
+   它標成失敗時，發版照樣算完成，跟使用者說 macOS 是測試沒過還是等不到 runner，不重跑發版。
