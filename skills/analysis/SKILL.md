@@ -37,7 +37,7 @@ newapp 的 `harness-assets.md`（這個 skill 資料夾旁邊的 `../newapp/harn
      做的 app（不是家族成員）不用跟家族的 repo 範本改（harness project.1）。新版 tdp 沒有 project/（v1.2.0-beta.1 起）時，家族成員
      的 repo 照 harness 的範本（`tdp_section` 讀 `harness project`）：範本檔開頭的 `(tdp project/…)` 註解跟著改成
      `(harness project/…)`，5. 之後的 `check` 會把跟 harness 範本不一樣的地方列出來。
-  5. commit（不加 Claude 署名），訊息寫升到哪一版，列出 4. 改了哪幾條。
+  5. commit，訊息寫升到哪一版，列出 4. 改了哪幾條。
 
 ## 2. 從 README 寫 idea.md 與 spec.yaml
 
@@ -95,7 +95,7 @@ tdp v0.10.0 起不管開發者文件（tdp P5），harness 管的 app 改用 har
 ## 6. 驗與 commit
 
 1. 跑 MCP 工具 `check`。格式、id、tdp 編號的問題改到沒有；測試相關的問題留著，交給 review；「沒有 tdp 根據」留到回報了 tdp。
-2. commit（不加 Claude 署名），harness-assets、規則檔、刪掉的文件一起，訊息寫「Take the app over with the terminu harness」這類。
+2. commit，harness-assets、規則檔、刪掉的文件一起，訊息寫「Take the app over with the terminu harness」這類。
 3. 告訴使用者：
    - 先升了 terminu-go 的：升到哪一版、為了新版 tdp 或 terminu-go 改了哪幾條、改不了的卡在哪；tdp 寫不清楚的用 Skill 叫 `terminu:reportgap`
      寫回報（它給使用者看草稿，同意才發）。

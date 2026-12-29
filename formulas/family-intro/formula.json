@@ -1,0 +1,25 @@
+{
+ "name": "terminu-family-intro",
+ "for": "terminu 家族一個成員的 YouTube 介紹片：給已經在用它前面那個工具、還沒用過這個 app 的人，3 到 5 分鐘講主要的幾件事，最後接家族共用的片尾 About terminu",
+ "vorge": "0.9.1",
+ "theme": "theme.json",
+ "plans": {
+  "intro": "plans/intro.json"
+ },
+ "spec": "spec.md",
+ "rules": "rules.md",
+ "memo": {
+  "gittu": "memo-gittu.md"
+ },
+ "harness": "terminu-harness 1.3.10（這份配方第一次寫成時；之後照 harness 的版本）",
+ "family": {
+  "look": "family/look.json",
+  "fonts": "family/fonts/",
+  "cards": "family/cards/",
+  "music": "family/score.py",
+  "reader": "family/reader.py",
+  "narrate": "family/narrate.sh",
+  "outro": "outro/",
+  "note": "Vorge 0.9.1 做終端機片的程式還讀舊的交接檔（handoff.json），這幾樣由它的 spec 指過來；怎麼填在 rules.md 第 3 節"
+ }
+}

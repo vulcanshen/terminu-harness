@@ -27,7 +27,7 @@ terminu 的 harness：一個 Claude Code plugin，照 terminu design（tdp）用
   一直問，大部分改紀錄就能處理）。implementation 寫了「不知道」的，派 reviewer 前先看程式補完整，省掉一輪。
 - **release**（`skills/release`）：照 harness project.7：工作目錄乾淨、先升到最新的 tgo（user 2026-10-27）、`make check`、review（還有不合的問使用者照樣發還是繼續打磨）、
   `## Unreleased` 改成 `## vX.Y.Z — tdp vA.B.C`（beta 是 `vX.Y.Z-beta.N`，之後的正式版那一段併進 beta 的改動，tdp v1.1.0-beta.2）、
-  問使用者才 tag 與 push。
+  在分支上 commit，問使用者才用 merge commit 併進 main、在 merge commit 上打 tag、push（beta 的 tag 在分支上，user 2026-12-28）。
 - **reportgap**（`skills/reportgap`）：判斷發到 tdp、terminu-go 還是 harness（家族的 repo 範本）、查重複、照固定格式寫草稿、使用者同意才 `gh issue create`，記進
   spec.yaml 那個 task 的 remark。
 - **檢查**（`internal/assets`，MCP 工具 `check`、命令列 `terminu-harness check`）：四個檔彼此對不對得上；app 照的 tdp 版本從 go.mod 的
@@ -45,7 +45,7 @@ terminu 的 harness：一個 Claude Code plugin，照 terminu design（tdp）用
   Claude Code 裡叫 `mcp__plugin_terminu_harness__<工具>`：`open`、`keys`、`screen`、`styles`、`image`、`resize`、`overflow`、`close`、`tdp_file`、
   `tdp_section`（照編號回那一節的原文與「出處」是它的清單條目；`harness` 開頭的編號回 harness 的 `project/`）、`check`。
 - **家族的 repo 範本**（`project/`、根目錄的 `project.go` 用 `go:embed` 建進 binary）：terminu project 的說明頁、清單條目
-  （`project/items-zh_TW.md`，38 條，編號照舊）與 7 個範本檔。tdp v1.2.0-beta.1 從 tdp 搬來（user 2026-11-03：tdp 只講應該要
+  （`project/items-zh_TW.md`，39 條，編號照舊）與 7 個範本檔。tdp v1.2.0-beta.1 從 tdp 搬來（user 2026-11-03：tdp 只講應該要
   怎樣、跟語言無關，照 Go 與 goreleaser 寫的範本是家族的維運，交給產生與發布家族 app 的工具），內容是 tdp v1.1.10 的，只改了
   說明頁裡指到 tdp 的地方與範本開頭的註解（`(harness project/…)`）。引用寫 `harness project.3`、`harness project/install.sh`、
   `harness project-13`（`internal/tdp/harness.go`）。repo 的檢查（`internal/repo`）是從 terminu-go 的 tdptest（`tdptest/repo.go`，

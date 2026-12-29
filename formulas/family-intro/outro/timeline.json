@@ -1,0 +1,271 @@
+{
+ "about": "Made by tools/outro.py shared from shared/cues.json; do not edit. Seconds from the ending's start. app: when the member's own screen is on; keys: when each is pressed (on its word) and the member's still shown from then (members/<app>/shots/<still>.png, 00 the first screen).",
+ "length": 83.375,
+ "frame": {
+  "note": "the gittu film's frame for its takes (its post.py): a bar across the top, the take 1920 wide under it, the keycap strip at the bottom; no camera moves (user 2026-12-10, through vorge: the push-in looked askew)",
+  "top": 44,
+  "take_y": 22,
+  "strip": 1000,
+  "corner": "Real recording \u00b7 demo data"
+ },
+ "caps": {
+  "note": "the gittu film's keycaps: the newest on the right, lit for a moment; older ones fade after a few seconds",
+  "lit": 0.9,
+  "fade": 6,
+  "gone": 7,
+  "most": 7
+ },
+ "app": [
+  2.5,
+  60.525
+ ],
+ "lines": [
+  {
+   "id": "1",
+   "speech": 3.1,
+   "end": 9.2
+  },
+  {
+   "id": "2",
+   "speech": 9.9,
+   "end": 14.375
+  },
+  {
+   "id": "3",
+   "speech": 15.075,
+   "end": 17.275
+  },
+  {
+   "id": "4",
+   "speech": 17.975,
+   "end": 20.85
+  },
+  {
+   "id": "5",
+   "speech": 21.55,
+   "end": 25.375
+  },
+  {
+   "id": "6",
+   "speech": 26.075,
+   "end": 31.875
+  },
+  {
+   "id": "7",
+   "speech": 32.575,
+   "end": 38.425
+  },
+  {
+   "id": "8",
+   "speech": 39.125,
+   "end": 42.775
+  },
+  {
+   "id": "9",
+   "speech": 43.475,
+   "end": 47.225
+  },
+  {
+   "id": "10",
+   "speech": 48.2,
+   "end": 52.725
+  },
+  {
+   "id": "11",
+   "speech": 53.425,
+   "end": 56.575
+  },
+  {
+   "id": "12",
+   "speech": 58.075,
+   "end": 61.4
+  },
+  {
+   "id": "13",
+   "speech": 62.1,
+   "end": 73.425
+  },
+  {
+   "id": "14",
+   "speech": 74.125,
+   "end": 77.1
+  },
+  {
+   "id": "15",
+   "speech": 77.8,
+   "end": 79.875
+  }
+ ],
+ "keys": [
+  {
+   "key": "j",
+   "line": "3",
+   "at": 16.15,
+   "still": 1
+  },
+  {
+   "key": "j",
+   "line": "3",
+   "at": 16.45,
+   "still": 2
+  },
+  {
+   "key": "j",
+   "line": "3",
+   "at": 16.75,
+   "still": 3
+  },
+  {
+   "key": "k",
+   "line": "3",
+   "at": 17.35,
+   "still": 4
+  },
+  {
+   "key": "u",
+   "line": "4",
+   "at": 19.687,
+   "still": 5
+  },
+  {
+   "key": "d",
+   "line": "4",
+   "at": 20.287,
+   "still": 6
+  },
+  {
+   "key": "g",
+   "line": "5",
+   "at": 22.725,
+   "still": 7
+  },
+  {
+   "key": "g",
+   "line": "5",
+   "at": 23.025,
+   "still": 8
+  },
+  {
+   "key": "G",
+   "line": "5",
+   "at": 24.4,
+   "still": 9
+  },
+  {
+   "key": "l",
+   "line": "6",
+   "at": 29.825,
+   "still": 10
+  },
+  {
+   "key": "h",
+   "line": "6",
+   "at": 30.875,
+   "still": 11
+  },
+  {
+   "key": "#1",
+   "line": "7",
+   "at": 35.35,
+   "still": 12
+  },
+  {
+   "key": "#2",
+   "line": "7",
+   "at": 36.575,
+   "still": 13
+  },
+  {
+   "key": "#3",
+   "line": "7",
+   "at": 37.45,
+   "still": 14
+  },
+  {
+   "key": ">",
+   "line": "8",
+   "at": 41.1,
+   "still": 15
+  },
+  {
+   "key": ">",
+   "line": "8",
+   "at": 41.4,
+   "still": 16
+  },
+  {
+   "key": "<",
+   "line": "8",
+   "at": 42.0,
+   "still": 17
+  },
+  {
+   "key": "<",
+   "line": "8",
+   "at": 42.3,
+   "still": 18
+  },
+  {
+   "key": "Space",
+   "line": "9",
+   "at": 44.925,
+   "still": 19
+  },
+  {
+   "key": "Escape",
+   "line": "10",
+   "at": 48.425,
+   "still": 20
+  },
+  {
+   "key": "?",
+   "line": "11",
+   "at": 53.8,
+   "still": 21
+  },
+  {
+   "key": "Escape",
+   "line": "12",
+   "at": 58.3,
+   "still": 22
+  },
+  {
+   "key": "q",
+   "line": "12",
+   "at": 60.125,
+   "still": 23
+  }
+ ],
+ "cards": [
+  {
+   "card": "chapter",
+   "from": 0.0,
+   "to": 2.5
+  },
+  {
+   "card": "family",
+   "from": 60.525,
+   "to": 73.775
+  },
+  {
+   "card": "playlist",
+   "from": 73.775,
+   "to": 77.45
+  },
+  {
+   "card": "playlist-last",
+   "from": 77.45,
+   "to": 83.375
+  }
+ ],
+ "end_screen": {
+  "from": 63.375,
+  "to": 83.375,
+  "region": [
+   1000,
+   60,
+   1860,
+   1020
+  ]
+ }
+}

@@ -208,9 +208,12 @@ tdp an old release followed often cannot be found; filling it in would get it wr
 
 1. `make check` passes.
 2. The CHANGELOG's `## Unreleased` becomes `## vX.Y.Z — tdp vA.B.C`.
-3. A commit, and the annotated tag `vX.Y.Z`, its message the release's CHANGELOG heading without `## `:
-   `git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"` (a beta likewise).
-4. The commit and the tag are pushed. [`release.yml`](release.yml) then:
+3. A commit on the working branch (or on a branch of its own for the release, e.g. `release-vX.Y.Z`), not on main.
+4. A stable release: the branch is merged into main with a merge commit (`git merge --no-ff`, never a fast-forward), and
+   that merge commit gets the annotated tag `vX.Y.Z`, its message the release's CHANGELOG heading without `## `:
+   `git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"`. A beta: the tag, with the same kind of message, goes on step 3's commit on
+   the branch, and main is left alone.
+5. main (for a beta, the branch) and the tag are pushed. On the tag, [`release.yml`](release.yml) then:
    - tests: `go test -race` on ubuntu and macOS (an app with a Windows build adds Windows, without `-race`);
    - runs goreleaser: builds, makes the GitHub release, pushes to the Homebrew tap `vulcanshen/homebrew-tap` (an app
      made with tdp pushes to its own tap; and the scoop bucket, with a Windows build);
@@ -221,7 +224,15 @@ tdp an old release followed often cannot be found; filling it in would get it wr
   download from the GitHub release. The family does not offer `go install`, and the README does not mention it.
   **Why**: a binary `go install` builds does not go through goreleaser, so no version is injected and `<app> version`
   prints `dev` (project.4; the user, 2026-11-04).
-- **A beta**: before a stable release, the app may release a beta: tag `vX.Y.Z-beta.N` (N from 1), the same steps.
+- **The tag on the merge commit**: a stable release's commit sits on a branch, the branch is merged into main with a
+  merge commit, and the tag goes on that merge commit; a beta's tag goes on the branch, so main only moves for a stable
+  release. Tags made and pushed before 2026-12-28 stay as they are. **Why**: tdp and terminu-go release this way from
+  tdp v1.3.10 and terminu-go v1.3.13 (terminu-go's v1.3.13-beta.1 was tagged on the branch `details-follow-item`), and
+  the family's members and harness release the same way (the user, 2026-12-28, choosing A when harness asked); kbu
+  v4.1.4 was the first member to do so (the branch `release-v4.1.4` merged into main with a merge commit, the tag on
+  the merge commit). Merging into main always makes a merge commit: the user's rule for every repo.
+- **A beta**: before a stable release, the app may release a beta: tag `vX.Y.Z-beta.N` (N from 1), the same steps (the
+  tag on the branch).
   goreleaser makes it a GitHub pre-release and leaves the Homebrew tap and the scoop bucket alone (`skip_upload:
   auto`), so brew, scoop and `install.sh` (the latest release) keep the stable one; a beta is installed by downloading
   it from the GitHub pre-release. **Why**: v1.0.0 needed v1.0.1 the same day (the user, 2026-10-27: release a beta before a

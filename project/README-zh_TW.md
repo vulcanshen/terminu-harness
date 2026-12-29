@@ -182,9 +182,11 @@ Each release names the version of terminu design (tdp) it follows.
 
 1. `make check` 通過。
 2. CHANGELOG 的 `## Unreleased` 改成 `## vX.Y.Z — tdp vA.B.C`。
-3. commit，打 annotated tag `vX.Y.Z`，訊息是這一版的 CHANGELOG 標題去掉 `## `：`git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"`
-   （beta 一樣）。
-4. push commit 與 tag。[`release.yml`](release.yml) 接著做：
+3. 在工作的分支上 commit（或另開一個發版的分支，例 `release-vX.Y.Z`），不在 main 上 commit。
+4. 正式版：用 merge commit 把這個分支併進 main（`git merge --no-ff`，不 fast-forward），在這個 merge commit 上打 annotated tag
+   `vX.Y.Z`，訊息是這一版的 CHANGELOG 標題去掉 `## `：`git tag -a vX.Y.Z -m "vX.Y.Z — tdp vA.B.C"`。beta：tag 打在分支上 3. 的
+   那個 commit，訊息一樣，main 不動。
+5. push main（beta 是那個分支）與 tag。[`release.yml`](release.yml) 收到 tag 接著做：
    - 測試：ubuntu 與 macOS 跑 `go test -race`（出 Windows 版的 app 加 Windows，不帶 `-race`）；
    - goreleaser：建置、發 GitHub release、推 Homebrew tap `vulcanshen/homebrew-tap`（照 tdp 做的 app 推自己的 tap；出 Windows 版的加
      scoop bucket）；
@@ -193,7 +195,12 @@ Each release names the version of terminu design (tdp) it follows.
 - **怎麼安裝**：brew、`install.sh`（抓最新的 release），出 Windows 版的加 scoop 與 `install.ps1`，或從 GitHub release 下載。
   家族不提供 `go install`，README 也不寫。**為什麼**：`go install` 建出來的執行檔沒經過 goreleaser，沒有注入版本，
   `<app> version` 印的是 `dev`（project.4；user 2026-11-04）。
-- **beta**：正式版之前，app 可以先發 beta：tag `vX.Y.Z-beta.N`（N 從 1 起），步驟一樣。goreleaser 把它發成 GitHub 的
+- **tag 打在 merge commit 上**：正式版的 commit 放在分支上、用 merge commit 併進 main，tag 打在那個 merge commit 上；beta 的
+  tag 打在分支上，main 只有發正式版時才動。2026-12-28 以前打、已經 push 的 tag 照舊。**為什麼**：tdp v1.3.10、terminu-go
+  v1.3.13 起這樣發（tgo 的 v1.3.13-beta.1 打在分支 `details-follow-item` 上），家族成員與 harness 跟它們用同一個做法（user
+  2026-12-28，harness 問時選 A）；kbu v4.1.4 是第一個這樣發的成員（`release-v4.1.4` 分支用 merge commit 併進 main，tag 在
+  merge commit 上）。併進 main 一律用 merge commit，是 user 對每個 repo 的規定。
+- **beta**：正式版之前，app 可以先發 beta：tag `vX.Y.Z-beta.N`（N 從 1 起），步驟一樣（tag 在分支上）。goreleaser 把它發成 GitHub 的
   pre-release，不推 Homebrew tap 與 scoop bucket（`skip_upload: auto`），所以 brew、scoop 與 `install.sh`（抓最新的
   release）拿到的還是正式版；要裝 beta，從 GitHub 的 pre-release 下載。**為什麼**：v1.0.0 同一天就得補 v1.0.1（user
   2026-10-27：發 stable 之前要先發 beta）；beta 把整個發版流程走一遍，又不動到 brew、scoop 使用者拿到的版本。
