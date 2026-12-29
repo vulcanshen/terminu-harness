@@ -38,18 +38,25 @@ tdp（`check` 第一行）：還有 project/（v1.1.10 以前）就用 `tdp_sect
    沒有安裝路徑要改。`check` 拿 CHANGELOG 最新一版的大版號對 module，分開改中間的 `check` 不會過；已經發過
    v2 以上卻沒帶的，2. 的 `check` 就會指出來，也照這樣改。
    `make check` 與 `check` 過了，commit。
-7. **問使用者**：給使用者看版號、這一版的 CHANGELOG 段落、review 的結果（合的幾個、使用者選了照樣發的不合項），問要不要發
+7. **在這台 Mac 上跑 CI 的測試**（harness project.7）：`release.yml` 的 macOS 測試不擋 release，有時也等不到 runner，所以 macOS
+   在打 tag 之前在這裡測。在 app 的根目錄跑跟 release.yml 的 test job 一樣的指令，用 CI 會用的那一版 Go（setup-go 讀 go.mod 的
+   方式：有 `toolchain` 行用它，沒有用 `go` 行）：`GOTOOLCHAIN=go<版本> go test -race -timeout 30m ./...`（例：go.mod 寫
+   `go 1.26.0` 就是 `GOTOOLCHAIN=go1.26.0`）。本機沒有那一版 Go 或模組時會從網路下載；session 的 sandbox 為此跳出要允許的
+   提示時，馬上跟使用者說是哪一個提示在等。沒過就停：不打 tag，把失敗的輸出給使用者看。不是在 macOS 上發版的，照樣跑，跟使用者
+   說這一版沒有在 macOS 上測過。
+8. **問使用者**：給使用者看版號、這一版的 CHANGELOG 段落、review 的結果（合的幾個、使用者選了照樣發的不合項）、7. 用哪一版 Go
+   在哪個系統上測過，問要不要發
    （AskUserQuestion）：正式版是把這個分支用 merge commit 併進 main、在 merge commit 上打 tag、push main 與 tag；beta 是在分支上
    打 tag、push 分支與 tag，main 不動。push 之後 `release.yml` 收到 tag 會建置、發 GitHub release、推 Homebrew tap；beta 發成
    GitHub 的 pre-release，不推 tap 與 scoop bucket（harness project.7）。
-8. **同意才做**（harness project.7）。tag 一律是 annotated，訊息是 6. 的標題去掉 `## `：`git tag -a <版號> -m "<版號> — tdp vA.B.C"`
+9. **同意才做**（harness project.7）。tag 一律是 annotated，訊息是 6. 的標題去掉 `## `：`git tag -a <版號> -m "<版號> — tdp vA.B.C"`
    （`git tag <版號>` 打出來的是 lightweight tag，不用）。
    - 正式版：`git switch main`；本機的 main 落後 remote 時先 `git pull --ff-only`（這是跟上 remote，不是併分支）。
      `git merge --no-ff <分支> -m "Merge branch '<分支>': <版號> — tdp vA.B.C"`，不 fast-forward。main 上有分支沒有的 commit 時，
-     merge 之後再跑一次 `make check`，沒過就停（merge commit 還沒 push），跟使用者說。在這個 merge commit 上打 tag，push main 與 tag。
+     merge 之後再跑一次 `make check` 與 7. 的測試，沒過就停（merge commit 還沒 push），跟使用者說。在這個 merge commit 上打 tag，push main 與 tag。
    - beta：在分支上 6. 的那個 commit 打 tag，push 分支與 tag。
    - 沒有 remote 就打完 tag 停下，跟使用者說。不同意就停在這裡（6. 的 commit 留在分支上），跟使用者說。
-9. **發完**：`git ls-remote origin "refs/tags/<版號>^{}"` 要印出一行（只有 annotated tag 有）；正式版的 tag 指到 main 上的 merge
+10. **發完**：`git ls-remote origin "refs/tags/<版號>^{}"` 要印出一行（只有 annotated tag 有）；正式版的 tag 指到 main 上的 merge
    commit（`git cat-file -p <版號>^{commit}` 有兩行 `parent`，harness project-40）；`gh run watch`（或給使用者 Actions 的網址）看
    `release.yml` 跑完；`gh release view <版號>` 對照內文是不是 CHANGELOG 那一段，beta 的 `--json isPrerelease` 要是 true。失敗就
    把錯誤給使用者看，不自己刪 tag 或重發。release 不等 macOS 的測試（`test-macos`，harness project.7）：release 發好了、run 卻因為

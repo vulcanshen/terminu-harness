@@ -248,9 +248,13 @@ tdp an old release followed often cannot be found; filling it in would get it wr
   releases and lightweight ones for private or temporary labels.
 - **macOS does not hold up the release**: the release waits for the tests on ubuntu (and Windows), not for the ones on
   macOS. A macOS test that fails, or a macOS runner that never comes, still shows: the run is marked failed after the
-  release has gone out, and the release itself is out. **Why**: in gittu v0.3.1's release run the macOS test waited 15
-  minutes for a runner four times, was cancelled each time (GitHub's hosted macOS arm64 runners were short), and the
-  release was skipped. The user tests macOS on their own Mac (the user, 2026-12-29).
+  release has gone out, and the release itself is out. macOS is tested before the tag instead, on the user's Mac:
+  `/terminu:release` runs the test job's `go test -race -timeout 30m ./...` there with the Go that CI uses (go.mod's
+  `toolchain`, or else its `go`, as setup-go reads it), and a failure stops the release before the tag. **Why**: in gittu
+  v0.3.1's release run the macOS test waited 15 minutes for a runner four times, was cancelled each time (GitHub's
+  hosted macOS arm64 runners were short), and the release was skipped. The build never needed a macOS runner
+  (goreleaser cross-compiles on ubuntu). The user tests macOS on their own Mac (the user, 2026-12-29), and the release
+  step makes sure that is done every time (the user, 2026-12-29).
 - **The release notes are written outside the checkout** (`$RUNNER_TEMP`): a file in the checkout leaves the tree
   dirty, and Go writes the binaries' build information as `vX.Y.Z+dirty` (`go version -m`), as the family's v1.0.0
   releases were.
