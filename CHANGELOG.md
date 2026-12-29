@@ -2,6 +2,14 @@
 
 Each release names the version of terminu design (tdp) it follows.
 
+## v1.3.13 — tdp v1.3.11
+
+macOS is tested on this Mac before every release's tag.
+
+- `/terminu:release`: a new step 7, after the CHANGELOG commit and before asking the user, runs the test job's `go test -race -timeout 30m ./...` in the app's folder with the Go that CI uses: `GOTOOLCHAIN` from go.mod's `toolchain` line, or else its `go` line, as setup-go reads it (e.g. `go 1.26.0` is `GOTOOLCHAIN=go1.26.0`). A failure stops the release before the tag and shows the user the output. When a download of that Go or of the modules makes the session's sandbox ask, the user is told at once which prompt is waiting. A release made on another system still runs it and says the release was not tested on macOS. After a merge that brings in commits from main, the tests run again with `make check`. The steps after it move down by one, and asking the user now shows which Go and which system the tests ran on. Since v1.3.12 the release no longer waits for `test-macos`, and nothing made anyone run the macOS tests; this step does, every time (the user, 2026-12-29).
+- `harness project.7`: "macOS does not hold up the release" says macOS is tested by that step on the user's Mac, before the tag. The templates and `check` stay as they are; `test-macos` still runs in CI and does not hold up the release.
+- Still follows tdp v1.3.11 and terminu-go v1.3.14.
+
 ## v1.3.12 — tdp v1.3.11
 
 Fixes a template: a release no longer waits for the macOS tests.
