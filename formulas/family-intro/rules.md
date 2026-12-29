@@ -117,6 +117,12 @@ clone（`git clone` 下來的 terminu-harness）。GarageBand 的匯出檔與片
 - **音量**：每一種重音的音量（`score.py` 的 `GAIN`）照舊的合成器配樂同一種重音（從重音前 0.1 秒起 1.2 秒的 RMS）。都拿
   GarageBand 的匯出檔量過：`end` 用片尾的（2026-12-28），其他種類用 gittu 重做的那一份（2026-12-29）。`GAIN` 在匯出之後才乘
   上去，改了不用重新匯出。
+- **重音多長**（主體是峰值以下 12 dB，從重音的時間算起；gittu 的匯出量的）：title 1.79 秒、chapter 0.77、soft 0.70、hit 0.62、
+  tension 0.98、big 1.72、end 1.34。比舊的合成器長很多的只有 soft（0.12）與 title（0.69）；title 在第一句旁白之前。soft 跟著
+  畫面放（例：toast 出現時），所以最容易碰到下一句。
+- **R4.13 從旁白真正開口的地方量**：那一句在片中的開始加上 words.json 裡它第一個字的開始（TTS 的檔案前面約有 0.3 秒靜音）。
+  Vorge 的 mix.py 的「body on speech」是從檔案的開頭算的，它標出來的要照這樣再量一次；主體在開口之前結束就沒有碰到。gittu
+  重做的 1-6／1-7 與 4-8／4-8b 都被標過，主體結束後各隔約 0.2、0.3 秒才開口，沒有碰到（2026-12-29，terminu 接受）。
 - **跟試聽 C 不一樣的地方**：GarageBand 的 French Horns 是 French Horns+ 的音色，試聽 C 用的是 French Horns Legato。
 
 **呈現方式**（plan 的 beats 之外，每一章裡用的）：鍵帽條、推近並壓暗其他地方、框住講到的字、點一下的圓環、一章做完時角落那一顆
