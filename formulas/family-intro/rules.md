@@ -114,9 +114,9 @@ clone（`git clone` 下來的 terminu-harness）。GarageBand 的匯出檔與片
 - **誰按**：第 2～4、6 步由 session 操作 GarageBand 的畫面；第 5 步要人按，Claude 操作畫面的工具不准按 Share 選單的項目，也不准
   用捷徑鍵或腳本繞過去。操作的視窗放在使用者不會誤觸的工作區（這台是 AeroSpace 的 Y）；關專案時 GarageBand 會在使用者正在用
   的工作區跳出存檔的框與 Choose a Project 視窗，關完把視窗搬回去。
-- **音量**：每一種重音的音量（`score.py` 的 `GAIN`）照舊的合成器配樂同一種重音（從重音前 0.1 秒起 1.2 秒的 RMS）。`end` 拿
-  GarageBand 的匯出檔量過（2026-12-28，片尾）；其他種類還是照試聽時的取樣量的，gittu 重做第一次匯出後照同樣的量法校正。`GAIN`
-  在匯出之後才乘上去，改了不用重新匯出。
+- **音量**：每一種重音的音量（`score.py` 的 `GAIN`）照舊的合成器配樂同一種重音（從重音前 0.1 秒起 1.2 秒的 RMS）。都拿
+  GarageBand 的匯出檔量過：`end` 用片尾的（2026-12-28），其他種類用 gittu 重做的那一份（2026-12-29）。`GAIN` 在匯出之後才乘
+  上去，改了不用重新匯出。
 - **跟試聽 C 不一樣的地方**：GarageBand 的 French Horns 是 French Horns+ 的音色，試聽 C 用的是 French Horns Legato。
 
 **呈現方式**（plan 的 beats 之外，每一章裡用的）：鍵帽條、推近並壓暗其他地方、框住講到的字、點一下的圓環、一章做完時角落那一顆

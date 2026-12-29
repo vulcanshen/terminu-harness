@@ -62,9 +62,9 @@ BED = {"strings": -3, "horns": -4}  # gain dB
 BED_VEL = 58
 # the accents: per instrument gain dB and pan; "swell" is the horns' rise before a big hit
 PART = {"vibes": (-1, 0.1), "upright": (-3, 0), "horns": (-5, 0), "kit": (-6, 0), "swell": (0, 0)}
-# each kind as loud as the synth score's (RMS over 1.2 s from 0.1 s before it); end measured on a GarageBand export
-# (2026-12-28), the others still from the audition's samples
-GAIN = {"title": -8.9, "chapter": -5.9, "soft": -12.0, "hit": -11.9, "tension": -7.1, "big": -4.9, "end": -10.9}
+# each kind as loud as the synth score's (RMS over 1.2 s from 0.1 s before it), measured on GarageBand exports: end on
+# the outro's (2026-12-28), the others on gittu's film (2026-12-29)
+GAIN = {"title": -5.3, "chapter": -5.7, "soft": -14.3, "hit": -9.4, "tension": -2.5, "big": -4.3, "end": -10.9}
 
 
 def accent(k, t, add):
